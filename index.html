@@ -37,4 +37,62 @@ function loadPublic(){const base=$('gacha-api-url').value.trim();let endpoint;tr
 $('reload-public-gacha').addEventListener('click',loadPublic);$('gacha-api-url').value=localStorage.getItem('tg_step6_api_url')||'';
 async function checkUpdate(){try{const response=await fetch('./version.json?t='+Date.now(),{cache:'no-store'});if(!response.ok)return;const data=await response.json();if(typeof data.version==='string'&&data.version!==APP_VERSION){$('updateNotice').style.display='block';$('updateTime').textContent=typeof data.updatedAt==='string'&&data.updatedAt?'更新日時: '+data.updatedAt:'';}}catch{}}
 $('updateBtn').addEventListener('click',()=>location.reload());checkUpdate();setInterval(checkUpdate,60000);
-</script></body></html>
+
+// ======================================
+// STEP 7-B
+// Discordログイン画面への接続
+// ======================================
+
+const DISCORD_GAS_URL = "ここにGASのWebアプリURL";
+
+const discordLoginBtn =
+  document.getElementById("discordLoginBtn");
+
+const discordLoginStatus =
+  document.getElementById("discordLoginStatus");
+
+discordLoginBtn.addEventListener("click", function () {
+
+  try {
+
+    const url = new URL(DISCORD_GAS_URL);
+
+    if (
+      url.protocol !== "https:" ||
+      url.hostname !== "script.google.com" ||
+      !url.pathname.endsWith("/exec")
+    ) {
+      throw new Error("GAS URLが不正です");
+    }
+
+    url.searchParams.set(
+      "action",
+      "discord_login"
+    );
+
+    const loginWindow = window.open(
+      url.toString(),
+      "_blank",
+      "noopener,noreferrer"
+    );
+
+    if (loginWindow === null) {
+      discordLoginStatus.textContent =
+        "認証画面を開けませんでした。ポップアップ設定を確認してください。";
+      return;
+    }
+
+    discordLoginStatus.textContent =
+      "Discord認証画面を開きました。認証完了後のログイン状態連携は準備中です。";
+
+  } catch (error) {
+
+    discordLoginStatus.textContent =
+      "ログイン画面を開けませんでした。設定を確認してください。";
+
+  }
+
+});
+</script>
+
+</body></html>
