@@ -67,46 +67,6 @@ const discordLoginBtn =
 const discordLoginStatus =
   document.getElementById("discordLoginStatus");
 
-discordLoginBtn.addEventListener("click", function () {
-
-  try {
-
-    const url = new URL(DISCORD_GAS_URL);
-
-    if (
-      url.protocol !== "https:" ||
-      url.hostname !== "script.google.com" ||
-      !url.pathname.endsWith("/exec")
-    ) {
-      throw new Error("GAS URLが不正です");
-    }
-
-    url.searchParams.set(
-      "action",
-      "discord_login"
-    );
-
-    const loginWindow = window.open(
-      url.toString(),
-      "_blank",
-      "noopener,noreferrer"
-    );
-
-    if (loginWindow === null) {
-      discordLoginStatus.textContent =
-        "認証画面を開けませんでした。ポップアップ設定を確認してください。";
-      return;
-    }
-
-    discordLoginStatus.textContent =
-      "Discord認証画面を開きました。認証完了後のログイン状態連携は準備中です。";
-
-  } catch (error) {
-
-    discordLoginStatus.textContent =
-      "ログイン画面を開けませんでした。設定を確認してください。";
-
-  }
 
 });
 </script>
