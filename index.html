@@ -1,86 +1,101 @@
-<!doctype html>
-<html lang="ja">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TANKGAMES COMMUNITY</title>
-<style>
-:root{color-scheme:dark;font-family:system-ui,sans-serif;background:#0d1427;color:#eaf1ff}*{box-sizing:border-box}body{margin:0}header{background:#172543;padding:22px 16px;text-align:center}h1{margin:0;font-size:clamp(1.4rem,4vw,2.2rem)}nav{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:16px}button,a.button{border:0;border-radius:10px;background:#5366f0;color:white;padding:11px 17px;font:inherit;cursor:pointer;text-decoration:none}button:focus-visible,a:focus-visible{outline:3px solid #ffd76a}main{max-width:900px;margin:24px auto;padding:0 16px}.panel{background:#192640;border:1px solid #31456c;border-radius:16px;padding:22px;margin:18px 0}section[hidden]{display:none}.muted{color:#b9c8e4}.status{padding:12px;border-radius:8px;background:#263a60}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}.card{padding:16px;background:#233657;border-radius:12px}#notice{display:none;background:#4d3b18;padding:12px;border-radius:10px}#notice.show{display:block}footer{text-align:center;padding:24px;color:#a7b7d2}
-</style>
-</head>
-<body>
-<header><h1>🎮 TANKGAMES COMMUNITY</h1><p>コミュニティ・ガチャ・プロフィール</p><nav><button data-page="home">ホーム</button><button data-page="gacha">ガチャ</button><button data-page="profile">プロフィール</button><button data-page="news">お知らせ</button></nav></header>
-<main>
-<div id="notice" role="status">サイトが更新されました。<button id="reloadBtn">更新する</button></div>
-<section id="home" class="panel"><h2>ようこそ！</h2><p>最新のお知らせやガチャを確認できます。</p><p class="muted">このページはSTEP 7-F③のログイン連携用です。</p></section>
-<section id="gacha" class="panel" hidden><h2>🎰 ガチャ</h2><p>公開ガチャデータを取得して無料テスト抽選を行います。</p><div id="gachaMessage" class="status">公開ガチャAPIの設定待ちです。</div><div id="banners" class="cards"></div><p class="muted">※コインは消費せず、結果は保存されません。</p></section>
-<section id="profile" class="panel" hidden><h2>👤 プロフィール</h2><p id="profileStatus" class="status" aria-live="polite">Discord未ログイン</p><p id="profileName"></p><button id="loginBtn">🎮 Discordでログイン</button> <button id="logoutBtn" hidden>ログアウト</button><p class="muted">表示用のプロフィール情報です。コインや権限の判定には使用しません。ページ再読み込み後は再確認が必要です。</p></section>
-<section id="news" class="panel" hidden><h2>📢 お知らせ</h2><p>お知らせの表示は既存のGAS連携版で提供されている機能です。</p></section>
-</main><footer>TANKGAMES COMMUNITY</footer>
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TANKGAMES COMMUNITY | STEP 6 統合版</title><style>
+:root{color-scheme:dark;font-family:system-ui,'Yu Gothic',Meiryo,sans-serif}*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% -20%,#182c59,#080d1d 65%);color:#edf4ff;min-height:100vh}header{background:#101a32e8;border-bottom:1px solid #33466d;padding:18px 5%;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}h1{font-size:1.4rem;margin:0;color:#68dcff}.badge{color:#b9c6e8;font-size:.85rem}main{max-width:1050px;margin:28px auto;padding:0 20px}.card{background:#121c32;border:1px solid #34476d;border-radius:18px;padding:22px;margin:16px 0;box-shadow:0 12px 35px #0004}.nav{display:flex;gap:8px;flex-wrap:wrap}button{border:1px solid #4c6794;border-radius:10px;padding:10px 15px;background:#1b2c4c;color:white;cursor:pointer;font-weight:650}button[aria-selected=true],.primary{background:linear-gradient(110deg,#08b4cc,#6565f3);border-color:transparent}button:focus-visible{outline:3px solid #facc15}button:disabled{cursor:not-allowed;opacity:.5}section[hidden]{display:none!important}.muted{color:#b6c5df}.notice{border-left:4px solid #f4c251;padding:10px 14px;background:#2c2b31;border-radius:6px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.tile{padding:16px;border:1px solid #394c71;border-radius:12px;background:#0d1527}footer{padding:30px;text-align:center;color:#9aacce;font-size:.85rem}.hero{padding:36px;background:linear-gradient(125deg,#17274b,#102a47 55%,#20204a);border-color:#4267a2}.hero h2{font-size:clamp(1.4rem,3vw,2.1rem)}.eyebrow{color:#62e3e7;font-size:.76rem;letter-spacing:.16em;font-weight:800}.tile{transition:transform .15s,border-color .15s}.tile:hover{transform:translateY(-2px);border-color:#6a8ce2}.tile b{font-size:1.07rem}.icon{font-size:2rem;margin-bottom:10px}.pet{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:130px;font-size:2.5rem;background:#101c35;border:1px solid #3a507c;border-radius:14px}.pet b{font-size:.9rem}.profile{display:flex;align-items:center;gap:20px;margin:18px 0;padding:16px;border:1px solid #35466d;border-radius:12px}.avatar{display:grid;place-items:center;width:70px;height:70px;border-radius:50%;background:#273b65;font-size:2rem}.draw-result{padding:18px;border-radius:12px;border:1px solid #4c689c;background:#0a142a;min-height:65px;font-weight:750}.draw-result.shiny{border-color:#f9cf61;color:#ffe09a}.error{color:#ffb7ad}.success{color:#a5f3c2}input,select{background:#0a142a;color:white;border:1px solid #4c6794;border-radius:9px;padding:11px;font:inherit;max-width:100%}input{display:block;width:100%;margin:10px 0}select{width:100%;margin:10px 0}#updateNotice{display:none;position:sticky;top:0;z-index:5;background:#f5d777;color:#172037;padding:12px;text-align:center}#updateNotice button{background:#1b2c4c;margin-left:8px}.candidate{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #304563;padding:8px 0}.candidate span{overflow-wrap:anywhere}.discord-login-button {
+  display: inline-block;
+  padding: 14px 24px;
+  background: #5865f2;
+  color: white;
+  border-radius: 10px;
+  text-decoration: none;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.discord-login-button[hidden],#discordLogoutBtn[hidden]{display:none!important}.discord-login-button:hover {
+  background: #4752c4;
+}
+</style></head><body>
+<div id="updateNotice" role="status">🔔 新しい更新があります！ <span id="updateTime"></span><button id="updateBtn" type="button">🔄 更新する</button></div>
+<header><div><h1>🎮 TANKGAMES COMMUNITY</h1><span class="badge">GitHub Pages · STEP 6 統合版</span></div><span class="badge">🔒 個人データ・管理者機能は非搭載</span></header>
+<main><div class="notice">公開ガチャの読み込み・無料抽選テストです。Discordログイン、コイン消費、図鑑・履歴保存は未接続です。実際の景品付与には使わないでください。</div>
+<nav class="nav card" aria-label="ページ切り替え"><button data-page="home" aria-selected="true">🏠 ホーム</button><button data-page="gacha" aria-selected="false">🎰 ガチャ</button><button data-page="profile" aria-selected="false">👤 プロフィール</button><button data-page="news" aria-selected="false">📢 お知らせ</button></nav>
+<section id="page-home"><div class="hero card"><div class="eyebrow">COMMUNITY PORTAL · STEP 6</div><h2>🎮 TANKGAMES COMMUNITYへようこそ！</h2><p>ガチャ、交流、称号、図鑑を楽しむコミュニティポータル。現在は安全な機能復元テスト中です。</p><button class="primary" id="test">✅ 動作確認</button><p id="result" class="muted" aria-live="polite"></p></div><div class="grid"><div class="tile"><div class="icon">🎰</div><b>ガチャ</b><p class="muted">公開ガチャを読み込み、無料テスト抽選</p><button data-go="gacha">画面を見る →</button></div><div class="tile"><div class="icon">🏆</div><b>称号・図鑑</b><p class="muted">今後クラウド連携予定</p><button data-go="profile">画面を見る →</button></div><div class="tile"><div class="icon">📢</div><b>お知らせ</b><p class="muted">お知らせ画面</p><button data-go="news">画面を見る →</button></div></div></section>
+<section id="page-gacha" hidden><div class="card"><h2>🎰 公開ガチャ</h2><label for="gacha-api-url">GAS WebアプリURL（/execまで）</label><input id="gacha-api-url" type="url" placeholder="https://script.google.com/macros/s/.../exec"><button id="reload-public-gacha">🔄 公開データを再読み込み</button><p id="public-gacha-status" class="muted" role="status">URLを入力して読み込んでください。</p><label for="bannerSelect">ガチャを選択</label><select id="bannerSelect"><option value="">ガチャを読み込んでください</option></select><div id="bannerInfo" class="muted"></div><div id="candidates"></div><p><button id="realRoll" class="primary" disabled>🎲 選択したガチャを1回引く（無料テスト）</button></p><div id="realResult" class="draw-result" role="status" aria-live="polite">結果はここに表示されます。</div></div><div class="card"><h2>🧪 サンプルガチャ</h2><div class="grid"><div class="pet">🐱<b>通常</b></div><div class="pet">🌟<b>ゴールデン</b></div><div class="pet">🌈<b>レインボー</b></div><div class="pet">✨<b>シャイニー</b></div></div><p class="muted">仮確率：Golden 10%、Rainbow 2%、Shiny 5%（独立）。実データとは無関係です。</p><button id="demo-roll">🎲 サンプルを引く（無料）</button><p id="demo-result" class="draw-result" aria-live="polite">結果はここに表示されます。</p></div></section>
+<section id="page-profile" hidden><div class="card"><h2>👤 プロフィール</h2><div class="profile"><div class="avatar">👤</div><div><b id="discordProfileName">Discord未ログイン</b><p class="muted">本人確認後にコイン・称号・図鑑を読み込む予定です。</p></div></div><div class="grid"><div class="tile">💰 コイン<br><strong>--</strong></div><div class="tile">🏆 称号<br><strong>--</strong></div><div class="tile">📚 図鑑<br><strong>--</strong></div></div><a
+  href="https://tankgames-auth.tianzhongtianzhong764.workers.dev/auth/login" id="discordLoginLink"
+  class="discord-login-button"
+>
+  🎮 Discordでログイン
+</a>
+
+<button id="discordLogoutBtn" type="button" hidden>🚪 ログアウト</button>
+<p id="discordLoginStatus" aria-live="polite">
+  未ログイン
+</p></div></section>
+<section id="page-news" hidden><div class="card"><h2>📢 お知らせ</h2><div class="tile"><b>🔧 STEP 6 統合テスト</b><p class="muted">お知らせの実データ同期はまだ未接続です。</p></div></div></section></main><footer>TANKGAMES COMMUNITY · 公開プレビュー · 秘密情報をHTMLに置かないでください</footer>
 <script>
 'use strict';
-const WORKER_ORIGIN='https://tankgames-auth.tianzhongtianzhong764.workers.dev';
-const loginBtn=document.getElementById('loginBtn');
-const logoutBtn=document.getElementById('logoutBtn');
-const profileStatus=document.getElementById('profileStatus');
-const profileName=document.getElementById('profileName');
-let authWindow=null;
-let shownUser=null;
-function showUser(name){
-  shownUser=name;
-  profileStatus.textContent=name?'Discordプロフィールを受信しました':'Discord未ログイン';
-  profileName.textContent=name?'ユーザー名：'+name:'';
-  loginBtn.hidden=!!name;
-  logoutBtn.hidden=!name;
+const APP_VERSION='step6-integrated-1';
+const $=id=>document.getElementById(id);
+const pages=['home','gacha','profile','news'];
+function showPage(page){if(!pages.includes(page))return;for(const id of pages){$('page-'+id).hidden=id!==page;}document.querySelectorAll('[data-page]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.page===page)));}
+document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.go)));
+$('test').addEventListener('click',()=>$('result').textContent='✅ ボタンの動作は正常です！');
+function random(){const x=new Uint32Array(1);crypto.getRandomValues(x);return x[0]/4294967296;}
+$('demo-roll').addEventListener('click',()=>{const pets=['ネコ','ドラゴン','スライム','ハムスター'];const pet=pets[Math.floor(random()*pets.length)];const r=random();const form=r<.02?'🌈 レインボー':r<.12?'🟡 ゴールデン':'⚪ 通常';const shiny=random()<.05;$('demo-result').textContent=`🎉 ${pet} / ${form}${shiny?' ＋ ✨ シャイニー':''}（サンプル）`;});
+let banners=[],selected=null;
+const weightOf=c=>{const v=c.weight??c.rate??c.probability??c.chance;if(v==null||v==='')return NaN;const n=Number(v);return Number.isFinite(n)&&n>0?n:NaN;};
+function entries(b){const raw=b.characters??b.items??b.pool??b.rewards??b.prizes;if(!Array.isArray(raw)||!raw.length)throw Error('候補データがありません。');return raw.map((c,i)=>{const w=weightOf(c||{});if(!c||typeof c.name!=='string'||!c.name.trim()||!Number.isFinite(w))throw Error('候補 '+(i+1)+' の確率・重みが不正です。APIがweightを返しているか確認してください。');return {...c,weight:w};});}
+function rates(b){const src=b.specialRates??b.specialForms??b.formRates??{};const get=k=>src[k]??b[k+'Rate'];const a=['golden','rainbow','shiny'].map(k=>{const x=get(k);if(x===undefined)return 0;const n=Number(x);if(x===''||!Number.isFinite(n)||n<0||n>100)throw Error('特殊形態の確率が不正です。');return n;});if(a[0]+a[1]>100)throw Error('GoldenとRainbowの合計が100%超です。');return a;}
+function renderBanner(){const key=$('bannerSelect').value;selected=key===''?null:banners[Number(key)];$('realRoll').disabled=true;$('candidates').replaceChildren();$('realResult').textContent='結果はここに表示されます。';if(!selected){$('bannerInfo').textContent='ガチャを選択してください。';return;}try{const arr=entries(selected),sum=arr.reduce((a,c)=>a+c.weight,0),r=rates(selected);$('bannerInfo').textContent=`候補${arr.length}種類 / Golden ${r[0]}% / Rainbow ${r[1]}% / Shiny ${r[2]}%`;for(const c of arr){const div=document.createElement('div');div.className='candidate';const name=document.createElement('span');const rarity=selected.rarities?.find(x=>x.id===c.rarity)?.name;name.textContent=c.name+(rarity?' ['+rarity+']':'');const chance=document.createElement('span');chance.textContent=(100*c.weight/sum).toFixed(3)+'%';div.append(name,chance);$('candidates').append(div);}$('realRoll').disabled=false;}catch(e){$('bannerInfo').textContent='⚠️ '+e.message;}}
+$('bannerSelect').addEventListener('change',renderBanner);
+$('realRoll').addEventListener('click',()=>{if(!selected)return;try{const arr=entries(selected),sum=arr.reduce((a,c)=>a+c.weight,0);let r=random()*sum,chosen=arr[arr.length-1];for(const c of arr){r-=c.weight;if(r<0){chosen=c;break;}}const [golden,rainbow,shiny]=rates(selected),formR=random()*100;const form=formR<rainbow?'🌈 Rainbow':formR<rainbow+golden?'🟡 Golden':'通常';const extra=random()*100<shiny?' ＋ ✨ Shiny':'';const rarity=selected.rarities?.find(x=>x.id===chosen.rarity)?.name;$('realResult').textContent='🎉 '+chosen.name+(rarity?' ['+rarity+']':'')+' / '+form+extra+'（保存なし）';}catch(e){$('realResult').textContent='⚠️ '+e.message;}});
+function loadPublic(){const base=$('gacha-api-url').value.trim();let endpoint;try{endpoint=new URL(base);if(endpoint.protocol!=='https:'||endpoint.hostname!=='script.google.com'||!/^\/macros\/s\/[^/]+\/exec\/?$/.test(endpoint.pathname))throw Error();}catch{$('public-gacha-status').textContent='正しいGAS /exec URLを入力してください。';return;}localStorage.setItem('tg_step6_api_url',base);$('reload-public-gacha').disabled=true;$('public-gacha-status').textContent='取得中…';const cb='tgStep6Cb_'+Date.now()+'_'+Math.floor(random()*1e6),script=document.createElement('script');let done=false;const finish=(msg)=>{if(done)return;done=true;clearTimeout(timer);script.remove();delete window[cb];$('reload-public-gacha').disabled=false;if(msg)$('public-gacha-status').textContent=msg;};const timer=setTimeout(()=>finish('通信がタイムアウトしました。'),15000);window[cb]=data=>{if(!data||data.success!==true||!Array.isArray(data.banners)){finish('API応答形式が不正です。');return;}banners=data.banners.filter(b=>b&&b.published===true);$('bannerSelect').replaceChildren();const opt=document.createElement('option');opt.value='';opt.textContent='ガチャを選択';$('bannerSelect').append(opt);banners.forEach((b,i)=>{const o=document.createElement('option');o.value=String(i);o.textContent=String(b.name??b.title??b.id??'ガチャ');$('bannerSelect').append(o);});$('bannerSelect').value='';renderBanner();const version=data.schemaVersion??'不明';finish(`公開ガチャ ${banners.length}件取得 / API Ver.${version}`+(version===1?'（Ver.1にはweightがなく抽選不可。GAS公開APIをVer.2へ更新してください）':''));};script.onerror=()=>finish('通信に失敗しました。');endpoint.searchParams.set('action','public_gacha_v2');endpoint.searchParams.set('callback',cb);endpoint.searchParams.set('_',String(Date.now()));script.src=endpoint.href;document.head.append(script);}
+$('reload-public-gacha').addEventListener('click',loadPublic);$('gacha-api-url').value=localStorage.getItem('tg_step6_api_url')||'';
+async function checkUpdate(){try{const response=await fetch('./version.json?t='+Date.now(),{cache:'no-store'});if(!response.ok)return;const data=await response.json();if(typeof data.version==='string'&&data.version!==APP_VERSION){$('updateNotice').style.display='block';$('updateTime').textContent=typeof data.updatedAt==='string'&&data.updatedAt?'更新日時: '+data.updatedAt:'';}}catch{}}
+$('updateBtn').addEventListener('click',()=>location.reload());checkUpdate();setInterval(checkUpdate,60000);
+
+// ======================================
+// STEP 7-B
+// Discordログイン画面への接続
+  // Discord login uses the direct HTTPS link in the profile section.
+  // No GAS popup handler is needed.
+
+// STEP 7-F3: Display-only Discord profile bridge.
+const TG_WORKER_ORIGIN='https://tankgames-auth.tianzhongtianzhong764.workers.dev';
+let tgAuthPopup=null;
+const tgLoginLink=$('discordLoginLink');
+const tgLogoutBtn=$('discordLogoutBtn');
+const tgProfileName=$('discordProfileName');
+const tgStatus=$('discordLoginStatus');
+function tgSetProfile(username){
+  const valid=typeof username==='string' && username.length>0 && username.length<=100;
+  tgProfileName.textContent=valid?username:'Discord未ログイン';
+  tgStatus.textContent=valid?'Discordプロフィールを受信しました（表示用）':'未ログイン';
+  tgLoginLink.hidden=valid;
+  tgLogoutBtn.hidden=!valid;
 }
-for(const button of document.querySelectorAll('[data-page]')){
-  button.addEventListener('click',()=>{
-    const target=button.dataset.page;
-    document.querySelectorAll('main section').forEach(section=>{section.hidden=section.id!==target;});
-  });
-}
-loginBtn.addEventListener('click',()=>{
-  // Do not use noopener here: the Worker needs window.opener to send its message.
-  authWindow=window.open(WORKER_ORIGIN+'/auth/login','tankgamesDiscordAuth','width=540,height=750');
-  if(!authWindow){profileStatus.textContent='ポップアップがブロックされました。ブラウザーで許可してください。';}
-  else{profileStatus.textContent='Discord認証画面を開きました。';}
+tgLoginLink.addEventListener('click',event=>{
+  // Popup preserves window.opener for Worker postMessage.
+  const popup=window.open(TG_WORKER_ORIGIN+'/auth/login','tgDiscordLogin','width=550,height=760');
+  if(popup){event.preventDefault();tgAuthPopup=popup;tgStatus.textContent='Discord認証画面を開きました。';}
+  // If blocked, the original link still navigates to the Worker login page.
 });
 window.addEventListener('message',event=>{
-  if(event.origin!==WORKER_ORIGIN)return;
-  if(!authWindow||event.source!==authWindow)return;
+  if(event.origin!==TG_WORKER_ORIGIN || !tgAuthPopup || event.source!==tgAuthPopup)return;
   const data=event.data;
-  if(!data||data.type!=='tankgames-auth-profile'||typeof data.loggedIn!=='boolean')return;
+  if(!data || data.type!=='tankgames-auth-profile' || typeof data.loggedIn!=='boolean')return;
   if(data.loggedIn){
-    if(!data.user||typeof data.user.username!=='string'||data.user.username.length>100)return;
-    showUser(data.user.username);
-  }else{showUser(null);}
-  // The received name is only UI data, not proof of authorization for backend writes.
+    if(!data.user || typeof data.user.username!=='string')return;
+    tgSetProfile(data.user.username);
+  }else{tgSetProfile(null);}
+  // Never use these display values to authorize coin, gacha, or admin actions.
 });
-logoutBtn.addEventListener('click',()=>{
-  showUser(null);
-  // Worker cookies are HttpOnly and cannot be removed by this GitHub Pages script.
-  // Open Worker completion page and use its Logout button to clear the server cookie.
-  authWindow=window.open(WORKER_ORIGIN+'/auth/complete','tankgamesDiscordAuth','width=540,height=750');
-  profileStatus.textContent='表示を解除しました。開いたWorker画面でログアウトしてください。';
+tgLogoutBtn.addEventListener('click',()=>{
+  tgAuthPopup=window.open(TG_WORKER_ORIGIN+'/auth/complete','tgDiscordLogin','width=550,height=760');
+  if(tgAuthPopup){tgStatus.textContent='開いたWorker画面の「ログアウト」を押してください。';}
+  else{tgStatus.textContent='ポップアップを許可してWorker画面からログアウトしてください。';}
 });
-// Optional public, read-only gacha endpoint. Set to an existing public JSON endpoint only.
-const PUBLIC_GACHA_API='';
-async function loadGacha(){
-  if(!PUBLIC_GACHA_API)return;
-  const msg=document.getElementById('gachaMessage');
-  try{
-    const res=await fetch(PUBLIC_GACHA_API,{cache:'no-store'});
-    if(!res.ok)throw Error('HTTP '+res.status);
-    const data=await res.json();
-    msg.textContent='公開ガチャデータを読み込みました。';
-    const banners=Array.isArray(data)?data:Array.isArray(data.banners)?data.banners:[];
-    const list=document.getElementById('banners');list.replaceChildren();
-    banners.slice(0,30).forEach(b=>{
-      const card=document.createElement('div');card.className='card';
-      card.textContent=String(b.name||b.title||'ガチャ');list.appendChild(card);
-    });
-  }catch{msg.textContent='公開ガチャの取得に失敗しました。';}
-}
-loadGacha();
 </script>
-</body>
-</html>
+
+</body></html>
