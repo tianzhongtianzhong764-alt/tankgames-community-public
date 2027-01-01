@@ -72,6 +72,7 @@ function tgSetProfile(username){
   const valid=typeof username==='string' && username.length>0 && username.length<=100;
   tgProfileName.textContent=valid?username:'Discord未ログイン';
   tgStatus.textContent=valid?'Discordプロフィールを受信しました（表示用）':'未ログイン';
+  if(valid)sessionStorage.setItem('tg_profile_name',username);else sessionStorage.removeItem('tg_profile_name');
   tgLoginLink.hidden=valid;
   tgLogoutBtn.hidden=!valid;
 }
@@ -91,6 +92,11 @@ window.addEventListener('message',event=>{
   }else{tgSetProfile(null);}
   // Never use these display values to authorize coin, gacha, or admin actions.
 });
+const previousName=sessionStorage.getItem('tg_profile_name');
+if(previousName && previousName.length<=100){
+  tgSetProfile(previousName);
+  tgStatus.textContent='前回のユーザー名を表示中（未検証）。ログイン状態を確認してください。';
+}
 tgLogoutBtn.addEventListener('click',()=>{
   tgAuthPopup=window.open(TG_WORKER_ORIGIN+'/auth/complete','tgDiscordLogin','width=550,height=760');
   if(tgAuthPopup){tgStatus.textContent='開いたWorker画面の「ログアウト」を押してください。';}
